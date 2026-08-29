@@ -1,0 +1,54 @@
+[
+  {
+    "id": "NARDINI2008",
+    "title": "Development of Cue Integration in Human Navigation",
+    "authors": ["Marko Nardini", "Peter Jones", "Rebecca Bedford", "Oliver Braddick"],
+    "year": 2008,
+    "journal": "Current Biology",
+    "doi_or_url": "https://doi.org/10.1016/j.cub.2008.04.021",
+    "citation_count": 380,
+    "is_high_impact": true,
+    "open_access": true,
+    "used_for": ["four_cue_conditions", "endpoint_variability", "conflict_rotation"],
+    "parameter_bindings": {
+      "task.conditions": "Four cue conditions summarized in Kessler et al. Figure 1c",
+      "task.conflict_rotation_deg": "15 degrees left/right in Kessler et al. Supplementary Table 1"
+    },
+    "notes": "Supporting source represented through the open-access 2024 synthesis and its supplementary table."
+  },
+  {
+    "id": "CHEN2017",
+    "title": "Cue combination in human spatial navigation",
+    "authors": ["Xiaoli Chen", "Timothy P. McNamara", "Jonathan W. Kelly", "Thomas Wolbers"],
+    "year": 2017,
+    "journal": "Cognitive Psychology",
+    "doi_or_url": "https://doi.org/10.1016/j.cogpsych.2017.04.003",
+    "citation_count": 120,
+    "is_high_impact": true,
+    "open_access": true,
+    "used_for": ["virtual_environment", "sequential_targets", "trial_count", "waiting_time", "landmark_layout"],
+    "parameter_bindings": {
+      "task.total_trials": "10 trials per condition, 40 total",
+      "task.waiting_time_s": "20 seconds",
+      "task.landmark_count": "three-landmark rich environment",
+      "task.environment_size_m": "6.9 x 8.8 m"
+    },
+    "notes": "Primary implementation variant; parameters are documented in Kessler et al. Supplementary Figure 1 and Table 1."
+  },
+  {
+    "id": "ZHAO2015",
+    "title": "How You Get There From Here: Interaction of Visual Landmarks and Path Integration in Human Navigation",
+    "authors": ["Min Zhao", "William H. Warren"],
+    "year": 2015,
+    "journal": "Psychological Science",
+    "doi_or_url": "https://doi.org/10.1177/0956797615574952",
+    "citation_count": 105,
+    "is_high_impact": true,
+    "open_access": false,
+    "used_for": ["virtual_reality_variant", "landmark_conflict", "heading_error"],
+    "parameter_bindings": {
+      "task.conflict_rotation_deg": "15, 30, 45, or 90 degrees; baseline implementation uses 15 degrees for cross-study comparability"
+    },
+    "notes": "Supports conflict-condition semantics and heading-error analysis."
+  }
+]

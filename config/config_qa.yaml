@@ -1,0 +1,72 @@
+subinfo_fields: [{name: subject_id, type: int, constraints: {min: 101, max: 999, digits: 3}}]
+subinfo_mapping: {subject_id: 被试号, Participant Information: 被试信息, registration_failed: 注册失败, registration_successful: 注册成功, invalid_input: "字段 {field} 输入无效"}
+window: {size: [1280, 800], units: pix, screen: 0, bg_color: "#0B1020", fullscreen: false, monitor_width_cm: 35.5, monitor_distance_cm: 60}
+task:
+  task_name: Triangle Completion / Path Integration Task
+  task_version: 0.1.0
+  save_path: ./outputs/qa
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  total_blocks: 1
+  total_trials: 4
+  trial_per_block: 4
+  trials_per_block: 4
+  conditions: [self_motion, landmark, combined, conflict]
+  condition_weights: null
+  seed_mode: same_within_sub
+  overall_seed: 121121
+  key_list: [space]
+  cognitive_domain: [spatial_cognition, navigation, path_integration, cue_integration]
+  variant: baseline
+  delta: 0.0
+  environment_size_m: [6.9, 8.8]
+  world_scale_px_per_m: 70
+  arena_offset_px: [0, -18]
+  response_grid_columns: 14
+  response_grid_rows: 18
+  start_position_m: [0.0, -2.0]
+  landmark_positions_m: [[-2.5, 2.3], [0.0, 3.7], [2.5, 2.3]]
+  outbound_layouts:
+    - {id: left_wide, home: [-1.8, 0.5], second: [-1.2, -0.1], final: [0.0, -0.5]}
+    - {id: right_wide, home: [1.8, 0.5], second: [1.2, -0.1], final: [0.0, -0.5]}
+    - {id: left_narrow, home: [-1.45, 0.95], second: [-0.55, -0.05], final: [0.0, -0.5]}
+    - {id: right_narrow, home: [1.45, 0.95], second: [0.55, -0.05], final: [0.0, -0.5]}
+  target_jitter_m: 0.4
+  conflict_rotation_deg: 15
+timing: {outbound_goal_deadline_s: 15.0, waiting_time_s: 20.0, homing_deadline_s: 30.0, selection_ack_s: 0.25, inter_trial_interval_s: 0.5}
+stimuli:
+  instruction: {type: text, font: SimHei, text: "三角路径返回任务\n\n依次点击三个发光目标。场景隐藏并重新出现后，请点击第一个目标原来所在的位置。地标可能不可见或发生变化。\n\n返回阶段不提供正误反馈。按空格键继续。", color: white, height: 27, wrapWidth: 1040, pos: [0, 0]}
+  task_reminder: {type: text, font: SimHei, text: "先依次点击三个发光目标；场景隐藏后，在场地中点击第一个目标原来所在的位置。\n\n按空格键开始。", color: white, height: 28, wrapWidth: 980, pos: [0, 0]}
+  outbound_prompt: {type: text, font: SimHei, text: "依次行进：点击第 {goal_number} 个发光目标", color: "#F8FAFC", height: 25, pos: [0, 356]}
+  homing_prompt: {type: text, font: SimHei, text: "请点击第一个目标原来所在的位置", color: "#F8FAFC", height: 27, pos: [0, 356]}
+  environment_hidden: {type: text, font: SimHei, text: "+\n\n场景暂时不可见", color: "#CBD5E1", height: 28, pos: [0, 0]}
+  disorientation: {type: text, font: SimHei, text: "↻\n\n请保持注视中心，方向正在改变", color: "#CBD5E1", height: 34, pos: [0, 0]}
+  field_boundary: {type: rect, width: 483, height: 616, fillColor: "#123C46", lineColor: "#5EEAD4", lineWidth: 3, pos: [0, -18]}
+  hidden_field: {type: rect, width: 483, height: 616, fillColor: "#111827", lineColor: "#374151", lineWidth: 2, pos: [0, -18]}
+  landmark_outer: {type: circle, radius: 22, fillColor: "#F97316", lineColor: "#FED7AA", lineWidth: 3, pos: [0, 0]}
+  landmark_inner: {type: circle, radius: 8, fillColor: "#FFF7ED", lineColor: "#7C2D12", lineWidth: 2, pos: [0, 0]}
+  current_marker: {type: circle, radius: 13, fillColor: null, lineColor: "#38BDF8", lineWidth: 5, pos: [0, 0]}
+  goal_marker: {type: circle, radius: 20, fillColor: "#FACC15", lineColor: "#FEF9C3", lineWidth: 4, pos: [0, 0]}
+  selected_marker: {type: circle, radius: 10, fillColor: "#E2E8F0", lineColor: white, lineWidth: 2, pos: [0, 0]}
+  response_cell: {type: rect, width: 34, height: 34, fillColor: white, lineColor: white, lineWidth: 0, opacity: 0.001, pos: [0, 0]}
+  fixation: {type: text, font: SimHei, text: "+", color: "#94A3B8", height: 34, pos: [0, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务完成\n\n有效返回：{valid_endpoints} / {trial_count}\n平均位置误差：{mean_error}\n平均方向误差：{mean_heading}\n\n按空格键退出。", color: white, height: 29, wrapWidth: 900, pos: [0, 0]}
+triggers:
+  map: {experiment_start: 1, instruction: 2, block_start: 10, outbound_goal_1_onset: 20, outbound_goal_2_onset: 21, outbound_goal_3_onset: 22, outbound_selection: 30, outbound_complete: 31, outbound_timeout: 32, cue_delay_onset: 40, homing_self_motion: 50, homing_landmark: 51, homing_combined: 52, homing_conflict: 53, homing_selected: 60, homing_complete: 61, homing_timeout: 62, block_end: 90, experiment_end: 99}
+  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}
+qa:
+  output_dir: outputs/qa
+  enable_scaling: true
+  timing_scale: 0.05
+  min_frames: 1
+  strict: false
+  max_wait_s: 25.0
+  acceptance_criteria:
+    required_columns: [trial_id, block_id, condition_id, layout_id, conflict_rotation_deg, home_world, final_world, selected_cell, selected_world, endpoint_error_m, heading_error_deg, homing_rt_s, timed_out, outcome]
+    triggers_required: true
+responder:
+  type: responders.task_sampler:TaskSamplerResponder
+  kwargs: {response_rate: 1.0, endpoint_noise_cells: 0, rt_mean_s: 0.01, rt_sd_s: 0.0}

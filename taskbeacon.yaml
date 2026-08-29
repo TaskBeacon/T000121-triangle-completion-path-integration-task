@@ -1,0 +1,24 @@
+id: T000121
+slug: triangle-completion-path-integration-task
+title: Triangle Completion / Path Integration Task
+acquisition: behavior
+variant: baseline
+license: MIT
+language: Chinese
+canonical: true
+cognitive_domain: [spatial-cognition, navigation, path-integration, cue-integration]
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+  entrypoint: main.py
+evidence:
+  - https://doi.org/10.1038/s41467-024-49722-y
+  - https://doi.org/10.1016/j.cub.2008.04.021
+  - https://doi.org/10.1177/0956797615574952
+  - https://doi.org/10.1016/j.cogpsych.2017.04.003
+maintainer: [TaskBeacon]
+

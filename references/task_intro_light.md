@@ -4,7 +4,9 @@
 
 ## 1. 范式提出与理论背景
 
-现代人类三角补全研究的重要奠基工作来自 Loomis 等人（1993）的非视觉导航实验。研究者引导蒙眼明眼者及不同失明经历的参与者经过路线，再要求其直接返回出发位置。路线长度和转角引起系统性反应变化，但不同视觉经历组的差异较小且不一致。这说明短程空间更新可依赖非视觉信息，同时提示终点误差包含对路线的内部表征与推断过程，不能简单归结为视觉地图是否完整。
+路径整合作为返巢计算的实验概念，早期在动物导航研究中得到严格操控。Mittelstaedt 和 Mittelstaedt（1980）通过改变沙鼠可获得的旋转与位移信息，表明哺乳动物能够累积自身运动线索以形成返巢估计；这项工作确立的是路径整合的感觉—运动问题，尚未形成后来用于量化人类误差的标准三角补全程序（[Mittelstaedt & Mittelstaedt, 1980](https://doi.org/10.1007/BF00450672)）。
+
+现代人类三角补全研究的重要奠基工作来自 Loomis 等人（1993）的非视觉导航实验。研究者引导蒙眼的明眼者及不同失明经历的参与者经过路线，再要求其直接返回出发位置。路线长度和转角引起系统性反应变化，但不同视觉经历组的差异较小且不一致。这说明短程空间更新可依赖非视觉信息，同时提示终点误差包含对路线的内部表征与推断过程，不能简单归结为视觉地图是否完整。
 
 早期理论争论集中于误差产生在外向路线编码、返航计算还是动作执行阶段。编码误差模型以距离和转角估计向平均值压缩解释三角路线中的系统偏差，但对更复杂路线的解释较弱（[Fujita et al., 1993](https://doi.org/10.1111/j.1538-4632.1993.tb00300.x)）。因此，小角度高估、大角度低估等现象可用于约束模型，却不足以单独确定错误发生的阶段；模型还需对路线变化和不同反应方式作出可区分的预测。
 
@@ -48,7 +50,9 @@
 
 ## 5. 测量效度与解释边界
 
-三角补全的信度取决于任务版本、指标和估计方式。McLaren 等人（2022）在 30 名健康成人中比较同日重复的真实环境与 VR 测试，终点距离误差和角偏差的重测相关均低于 .50，实际行进距离的相关相对较高，而两环境间对应较弱（[McLaren et al., 2022](https://doi.org/10.3389/fnhum.2022.945953)）。Fu 等人（2022）在另一种真实行走 VR 版本及 60 名健康成人中，报告距离误差、角偏差和路径偏差的分半信度分别为 .84、.81 和 .72，并发现指标与年龄、数字广度及内侧颞叶结构有关（[Fu et al., 2022](https://doi.org/10.3390/brainsci12121635)）。后者支持该版本的内部一致性和关联效度，不能替代跨日稳定性检验，也不能消除前一研究提示的跨环境差异。
+三角补全的信度取决于任务版本、指标和估计方式。McLaren 等人（2022）在 30 名健康成人中比较同日重复的真实环境与 VR 测试，终点距离误差和角偏差的重测相关均低于 .50，实际行进距离的相关相对较高，而两环境间对应较弱（[McLaren et al., 2022](https://doi.org/10.3389/fnhum.2022.945953)）。Sattah 等人（2026）在 20 名 60 岁以上成人中间隔 3 小时重复真实行走版本，终点误差的组内相关系数仅为 .05，角偏差为 .72；前者最小可检测变化达到 144.7 厘米，进一步说明不同终点指标不宜互换，也不宜仅依据一次短间隔重复推定临床变化（[Sattah et al., 2026](https://doi.org/10.3766/jaaa.250055)）。
+
+Fu 等人（2022）在另一种真实行走 VR 版本及 60 名健康成人中，报告距离误差、角偏差和路径偏差的分半信度分别为 .84、.81 和 .72，并发现指标与年龄、数字广度及内侧颞叶结构有关（[Fu et al., 2022](https://doi.org/10.3390/brainsci12121635)）。这些结果支持该版本的内部一致性和关联效度，但分半信度不能替代跨时稳定性检验，也不能消除真实环境与 VR 之间的测量差异。跨研究不一致还可能来自路线数量与几何、运动方式、样本年龄以及相关系数和组内相关系数等估计方法的差别。
 
 构念效度尤其依赖运动方式和参照线索。真实行走、被动视觉移动及俯视位置选择提供的自运动信息不同；场地边界、固定朝向或可记忆的屏幕坐标也可能帮助定位。指向反应减少了返航行走的执行负担，却未充分测量距离生成；位置反应则把两个成分重新合并。由此，研究设计需要明确保留的感觉信息，控制路线几何与保持时间，并报告超时和未完成外向移动的处理规则（Wolbers et al., 2007; Ehinger et al., 2014; McLaren et al., 2022）。
 
@@ -96,6 +100,8 @@ Loomis, J. M., Klatzky, R. L., Golledge, R. G., Cicinelli, J. G., Pellegrino, J.
 
 McLaren, R., Chaudhary, S., Rashid, U., Ravindran, S., & Taylor, D. (2022). Reliability of the triangle completion test in the real-world and in virtual reality. *Frontiers in Human Neuroscience, 16*, Article 945953. [https://doi.org/10.3389/fnhum.2022.945953](https://doi.org/10.3389/fnhum.2022.945953)
 
+Mittelstaedt, M.-L., & Mittelstaedt, H. (1980). Homing by path integration in a mammal. *Naturwissenschaften, 67*(11), 566–567. [https://doi.org/10.1007/BF00450672](https://doi.org/10.1007/BF00450672)
+
 Nardini, M., Jones, P., Bedford, R., & Braddick, O. (2008). Development of cue integration in human navigation. *Current Biology, 18*(9), 689–693. [https://doi.org/10.1016/j.cub.2008.04.021](https://doi.org/10.1016/j.cub.2008.04.021)
 
 Naveilhan, C., Zory, R., Gramann, K., & Ramanoël, S. (2025). Theta activity supports landmark-based correction of naturalistic human path integration. *The Journal of Neuroscience, 45*(45), Article e1005252025. [https://doi.org/10.1523/JNEUROSCI.1005-25.2025](https://doi.org/10.1523/JNEUROSCI.1005-25.2025)
@@ -103,6 +109,8 @@ Naveilhan, C., Zory, R., Gramann, K., & Ramanoël, S. (2025). Theta activity sup
 Newton, C., Pope, M., Rua, C., Henson, R., Ji, Z., Burgess, N., Rodgers, C. T., Stangl, M., Dounavi, M.-E., Castegnaro, A., Koychev, I., Malhotra, P., Wolbers, T., Ritchie, K., Ritchie, C. W., O’Brien, J., Su, L., Chan, D., & PREVENT Dementia Research Programme. (2024). Entorhinal-based path integration selectively predicts midlife risk of Alzheimer’s disease. *Alzheimer’s & Dementia, 20*(4), 2779–2793. [https://doi.org/10.1002/alz.13733](https://doi.org/10.1002/alz.13733)
 
 Scherer, J., Müller, M. M., Unterbrink, P., Meier, S., Egelhaaf, M., Bertrand, O. J. N., & Boeddeker, N. (2024). Not seeing the forest for the trees: Combination of path integration and landmark cues in human virtual navigation. *Frontiers in Behavioral Neuroscience, 18*, Article 1399716. [https://doi.org/10.3389/fnbeh.2024.1399716](https://doi.org/10.3389/fnbeh.2024.1399716)
+
+Sattah, N. G., Hernon, E. E., Hall, C. D., Piker, E. G., & Riska, K. (2026). Test–retest reliability of the triangle completion test. *Journal of the American Academy of Audiology, 37*(2), 108–115. [https://doi.org/10.3766/jaaa.250055](https://doi.org/10.3766/jaaa.250055)
 
 Wolbers, T., Wiener, J. M., Mallot, H. A., & Büchel, C. (2007). Differential recruitment of the hippocampus, medial prefrontal cortex, and the human motion complex during path integration in humans. *The Journal of Neuroscience, 27*(35), 9408–9416. [https://doi.org/10.1523/JNEUROSCI.2146-07.2007](https://doi.org/10.1523/JNEUROSCI.2146-07.2007)
 

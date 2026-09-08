@@ -54,7 +54,7 @@ stimuli:
   good_bye: {type: text, font: SimHei, text: "任务完成\n\n有效返回：{valid_endpoints} / {trial_count}\n平均位置误差：{mean_error}\n平均方向误差：{mean_heading}\n\n按空格键退出。", color: white, height: 29, wrapWidth: 900, pos: [0, 0]}
 triggers:
   map: {experiment_start: 1, instruction: 2, block_start: 10, outbound_goal_1_onset: 20, outbound_goal_2_onset: 21, outbound_goal_3_onset: 22, outbound_selection: 30, outbound_complete: 31, outbound_timeout: 32, cue_delay_onset: 40, homing_self_motion: 50, homing_landmark: 51, homing_combined: 52, homing_conflict: 53, homing_selected: 60, homing_complete: 61, homing_timeout: 62, block_end: 90, experiment_end: 99}
-  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}
 sim:

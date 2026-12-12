@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Unreleased
+
+### Changed
+- Record session provenance and a portable schedule seed in version 2.
+
+### Fixed
+- Cross rotation direction with path layout, reject invalid cell IDs and exclude incomplete routes from summaries.
+
 ## [0.1.0] - 2026-08-30
 
 ### Added

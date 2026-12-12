@@ -14,7 +14,7 @@ task:
   trials_per_block: 4
   conditions: [self_motion, landmark, combined, conflict]
   condition_weights: null
-  seed_mode: same_within_sub
+  seed_mode: same_across_sub
   overall_seed: 121121
   key_list: [space]
   cognitive_domain: [spatial_cognition, navigation, path_integration, cue_integration]

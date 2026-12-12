@@ -24,6 +24,7 @@ from psyflow import (
     set_trial_context,
 )
 
+from src.utils import validate_protocol, schedule_seed
 from src import generate_trial_specs, run_trial, summarize_trials
 
 
@@ -39,7 +40,7 @@ def _format_metric(value: Any, suffix: str = "") -> str:
     return "--" if value is None else f"{float(value):.2f}{suffix}"
 
 
-def _continue_screen(bank, stim_id, win, kb, triggers, *, formats=None) -> None:
+def _continue_screen(bank, stim_id, win, kb, triggers, *, formats=None, onset=None) -> None:
     stimulus = bank.get_and_format(stim_id, **(formats or {})) if formats else bank.get(stim_id)
     unit = StimUnit(stim_id, win, kb, runtime=triggers).add_stim(stimulus)
     set_trial_context(
@@ -53,16 +54,20 @@ def _continue_screen(bank, stim_id, win, kb, triggers, *, formats=None) -> None:
         task_factors={"stage": stim_id},
         stim_id=stim_id,
     )
+    if onset is not None:
+        triggers.send(onset)
     unit.wait_and_continue(keys=["space"])
 
 
 def run(options: TaskRunOptions) -> None:
     task_root = Path(__file__).resolve().parent
     config = load_config(str(options.config_path))
+    validate_protocol(config["raw"], options.mode)
     output_dir, scope, context = None, nullcontext(), None
     if options.mode in ("qa", "sim"):
         context = context_from_config(task_dir=task_root, config=config, mode=options.mode)
-        output_dir, scope = context.output_dir, runtime_context(context)
+        validate_protocol(config["raw"], options.mode)
+    output_dir, scope = context.output_dir, runtime_context(context)
 
     with scope:
         if options.mode == "qa":
@@ -74,6 +79,9 @@ def run(options: TaskRunOptions) -> None:
 
         settings = TaskSettings.from_dict(config["task_config"])
         settings.add_subinfo(subject)
+        settings.run_mode = options.mode
+        settings.schedule_seed = schedule_seed(settings, subject["subject_id"])
+        settings.block_seed = [settings.schedule_seed]
         if output_dir is not None:
             output_dir.mkdir(parents=True, exist_ok=True)
             settings.save_path = str(output_dir)
@@ -90,7 +98,7 @@ def run(options: TaskRunOptions) -> None:
         reset_trial_counter()
 
         triggers.send(settings.triggers.get("experiment_start"))
-        _continue_screen(bank, "instruction", win, kb, triggers)
+        _continue_screen(bank, "instruction", win, kb, triggers, onset=settings.triggers.get("instruction"))
         _continue_screen(bank, "task_reminder", win, kb, triggers)
 
         plans = generate_trial_specs(settings, subject.get("subject_id", "anonymous"))
@@ -103,7 +111,7 @@ def run(options: TaskRunOptions) -> None:
                 window=win,
                 keyboard=kb,
                 n_trials=len(plans),
-                seed=int(settings.overall_seed),
+                seed=settings.schedule_seed,
             )
             .add_condition(plans)
             .on_start(lambda _: triggers.send(settings.triggers.get("block_start")))

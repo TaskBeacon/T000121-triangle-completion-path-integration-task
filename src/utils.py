@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from statistics import mean
 from typing import Any, Iterable, Mapping, Sequence
@@ -73,6 +74,28 @@ def portable_hash(text: str) -> int:
     return value
 
 
+def validate_protocol(raw, mode):
+    task = raw["task"]
+    if mode == "human":
+        if any(key in raw for key in ("sim", "qa", "responder")) or task["total_trials"] != 40:
+            raise ValueError("Expected forty research trials")
+        timing = raw["timing"]
+        if (timing["outbound_goal_deadline_s"], timing["waiting_time_s"], timing["homing_deadline_s"]) != (15, 20, 30):
+            raise ValueError("Invalid research timing")
+    elif mode not in raw:
+        raise ValueError("Missing synthetic profile")
+    if (task["total_blocks"] != 1 or task["total_trials"] != task["trial_per_block"]
+            or task["trials_per_block"] != task["total_trials"] or task["seed_mode"] != "same_across_sub"
+            or tuple(task["conditions"]) != CONDITIONS or task["conflict_rotation_deg"] != 15
+            or (task["response_grid_columns"], task["response_grid_rows"]) != (14, 18)
+            or len({x["id"] for x in task["outbound_layouts"]}) != 4 or len(task["outbound_layouts"]) != 4):
+        raise ValueError("Unexpected navigation design")
+
+
+def schedule_seed(settings, participant_id):
+    return portable_hash(f"{int(settings.overall_seed)}|{participant_id}|triangle-completion")
+
+
 def generate_trial_specs(settings: Any, participant_id: Any = "anonymous") -> list[NavigationTrial]:
     total_trials = int(settings.total_trials)
     if total_trials <= 0 or total_trials % len(CONDITIONS) != 0:
@@ -86,18 +109,18 @@ def generate_trial_specs(settings: Any, participant_id: Any = "anonymous") -> li
     start = _point(settings.start_position_m)
     jitter = float(settings.target_jitter_m)
     rotation = float(settings.conflict_rotation_deg)
-    rng = PortableRng(portable_hash(f"{int(settings.overall_seed)}|{participant_id}|triangle-completion"))
+    rng = PortableRng(schedule_seed(settings, participant_id))
     per_condition = total_trials // len(CONDITIONS)
     specs: list[NavigationTrial] = []
-    for condition in CONDITIONS:
+    for offset, condition in enumerate(CONDITIONS):
         for index in range(per_condition):
-            layout = dict(layouts[index % len(layouts)])
+            layout = dict(layouts[(index + offset) % len(layouts)])
             home_base = _point(layout["home"])
             second_base = _point(layout["second"])
             final_base = _point(layout["final"])
             home = (home_base[0] + rng.uniform(-jitter, jitter), home_base[1] + rng.uniform(-jitter, jitter))
             second = (second_base[0] + rng.uniform(-jitter, jitter), second_base[1] + rng.uniform(-jitter, jitter))
-            conflict = rotation * (1.0 if index % 2 == 0 else -1.0) if condition == "conflict" else 0.0
+            conflict = rotation * (1.0 if (index + index // 4) % 2 == 0 else -1.0) if condition == "conflict" else 0.0
             specs.append(
                 NavigationTrial(
                     condition_id=condition,
@@ -211,8 +234,13 @@ def nearest_cell_id(point: Sequence[float], settings: Any) -> str:
 
 
 def decode_cell_id(cell_id: str, settings: Any) -> tuple[float, float]:
-    _, column_text, row_text = str(cell_id).split("_")
-    return cell_world(int(column_text[1:]), int(row_text[1:]), settings)
+    match = re.fullmatch(r"cell_c([0-9]{2})_r([0-9]{2})", cell_id)
+    if not match:
+        raise ValueError("Malformed endpoint ID")
+    col, row = map(int, match.groups())
+    if col >= settings.response_grid_columns or row >= settings.response_grid_rows:
+        raise ValueError("Endpoint outside grid")
+    return cell_world(col, row, settings)
 
 
 def build_response_targets(stim_bank: Any, settings: Any) -> dict[str, Any]:
@@ -270,9 +298,13 @@ def endpoint_metrics(spec: NavigationTrial, selected_cell: str | None, settings:
 
 def summarize_trials(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     records = [dict(row) for row in rows]
-    valid = [row for row in records if isinstance(row.get("endpoint_error_m"), (int, float))]
+    def finite(v):
+        return type(v) in (int, float) and math.isfinite(v)
+
+    valid = [row for row in records if not row.get("timed_out") and not row.get("outbound_timeouts")
+             and finite(row.get("endpoint_error_m")) and row["endpoint_error_m"] >= 0]
     errors = [float(row["endpoint_error_m"]) for row in valid]
-    heading = [abs(float(row["heading_error_deg"])) for row in valid if isinstance(row.get("heading_error_deg"), (int, float))]
+    heading = [abs(float(row["heading_error_deg"])) for row in valid if finite(row.get("heading_error_deg"))]
     return {
         "trial_count": len(records),
         "valid_endpoints": len(valid),

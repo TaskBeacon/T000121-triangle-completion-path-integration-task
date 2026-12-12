@@ -60,6 +60,11 @@ def run_trial(
     factors = {**plan_data, "correct_cell_id": nearest_cell_id(spec.home_world, settings)}
     data: dict[str, Any] = {
         "trial_id": trial_id,
+        "subject_id": settings.subject_id,
+        "run_mode": settings.run_mode,
+        "schedule_seed": settings.schedule_seed,
+        "synthetic_fixture": settings.run_mode != "human",
+        "schedule_version": 2,
         "block_id": block_name,
         "block_idx": int(block_idx or 0),
         "condition": spec.condition_id,
@@ -153,6 +158,7 @@ def run_trial(
         **metrics,
         homing_rt_s=homing.get_state("rt", None),
         outbound_timeouts=outbound_timeouts,
+        valid_endpoint=selected_cell is not None and not outbound_timeouts,
         timed_out=selected_cell is None,
         outcome="endpoint" if selected_cell else "timeout",
     )

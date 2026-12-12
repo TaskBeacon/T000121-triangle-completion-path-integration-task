@@ -101,3 +101,10 @@ The test contained 40 trials (10 per condition), matching the Chen et al. parame
 - Nardini, M., Jones, P., Bedford, R., & Braddick, O. (2008). Development of cue integration in human navigation. *Current Biology, 18*, 689-693. https://doi.org/10.1016/j.cub.2008.04.021
 - Zhao, M., & Warren, W. H. (2015). How you get there from here. *Psychological Science, 26*, 915-924. https://doi.org/10.1177/0956797615574952
 - Chen, X., McNamara, T. P., Kelly, J. W., & Wolbers, T. (2017). Cue combination in human spatial navigation. *Cognitive Psychology, 95*, 105-144. https://doi.org/10.1016/j.cogpsych.2017.04.003
+
+## Schedule version 2
+
+The schedule uses the configured seed and participant identifier in a portable UTF-8 hash. The exported schedule_seed identifies the shuffled plan. Each layout occurs ten times in the research block and each conflict layout occurs with both rotation signs. Layout counts within one cue condition are 3, 3, 2 and 2 in cyclic order. Earlier schedules confounded rotation sign with layout side. Keep versions separate in analysis.
+
+A valid endpoint requires all three outbound selections and a homing response. A missing endpoint has no distance or heading. Preserve individual measurements for incomplete routes but exclude them from summary means. Synthetic rows carry run_mode and synthetic_fixture. A monitor-based cue delay provides no physical disorientation.
+Native QA and simulation profiles use four or eight trials and are rejected by the human entry point. The instruction marker is a software event before the wait screen.
